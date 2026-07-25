@@ -21,24 +21,128 @@ The dataset contains historical information on video games, including:
 
 ⸻
 
-🎯 Objectives
+🎯 Business Objective
 
-The main objectives of this project were to:
+The objective of this project is to identify patterns that can help predict the success of video games in 2017 by answering questions such as:
 
-* Clean and prepare the dataset for analysis.
-* Explore sales trends across gaming platforms.
-* Analyze platform lifecycles.
-* Identify the most profitable game genres.
-* Investigate the relationship between review scores and sales.
-* Compare sales performance across different platforms.
-* Analyze regional differences in platform and genre preferences.
-* Evaluate the impact of ESRB ratings on regional sales.
-* Test statistical hypotheses using independent t-tests.
-* Generate business insights for identifying potentially successful games.
+* Which platforms are growing or declining?
+* Which genres generate the highest sales?
+* How do review scores relate to sales?
+* How do customer preferences differ across regions?
+* Are there significant differences in user ratings between platforms and genres?   
 
 ⸻
 
-🛠️ Technologies Used
+🧹 Data Preparation
+
+The dataset was prepared before the analysis by:
+
+* Handling missing values
+* Converting data types
+* Creating the total_sales feature
+* Removing inconsistent records
+* Filtering the analysis to the 2014–2016 period when appropriate
+
+⸻
+
+📊 Exploratory Data Analysis
+
+The following analyses were performed:
+
+Platform Sales Trends (2014–2016)
+
+To identify the leading platforms during the most recent period, total sales were analyzed from 2014 to 2016. This visualization highlights how sales evolved over time and helps identify platforms experiencing growth or decline.
+
+<p align="center">
+  <img src="images/platform_sales_trends.png" width="850">
+</p>
+
+⸻
+
+Top Five Platforms
+
+The analysis below compares the cumulative global sales of the five best-performing gaming platforms during the selected period.
+
+<p align="center">
+  <img src="images/top5_platforms.png" width="750">
+</p>
+
+⸻
+
+Distribution of Global Sales Across Platforms
+
+A boxplot was used to compare the distribution of global sales across the leading platforms. This analysis highlights variability, median sales, and potential outliers.
+
+<p align="center">
+  <img src="images/platform_boxplot.png" width="800">
+</p>
+
+⸻
+
+Relationship Between Reviews and Sales (PS4)
+
+To investigate whether review scores influence commercial success, critic and user ratings were compared with global sales using PS4 games as the reference platform.
+
+<p align="center">
+  <img src="images/ps4_reviews_sales.png" width="800">
+</p>
+
+⸻
+
+Global Sales by Genre
+
+This visualization compares the performance of each game genre, allowing the identification of the most commercially successful categories.
+
+<p align="center">
+  <img src="images/global_sales_by_genre.png" width="800">
+</p>
+
+⸻
+
+📈 Statistical Hypothesis Testing
+
+Xbox One vs PC
+
+* H₀: The average user ratings for Xbox One and PC are equal.
+* H₁: The average user ratings are different.
+
+Result: Fail to reject H₀ (p-value = 0.1160).
+
+⸻
+
+Action vs Sports
+
+* H₀: The average user ratings for Action and Sports games are equal.
+* H₁: The average user ratings are different.
+
+Result: Reject H₀ (p-value < 0.05).
+
+⸻
+
+💡 Business Insights
+
+Summarize as bullets:
+
+* Current-generation platforms (PS4 and Xbox One) dominated sales in North America and Europe.
+* Nintendo 3DS remained the leading platform in Japan.
+* Action and Shooter were the highest-selling genres worldwide.
+* Critic scores showed a stronger relationship with sales than user scores.
+* Consumer preferences varied considerably across regions.
+* Genre had a statistically significant impact on user ratings.
+
+⸻
+
+🔍 Key Findings
+
+* PS4 consistently generated the highest sales during the analyzed period.
+* Action games were the market leaders in global revenue.
+* Critic reviews moderately influenced game sales.
+* User reviews alone were poor predictors of commercial success.
+* Regional markets exhibited distinct platform and genre preferences.
+
+⸻
+
+🛠️ Tools & Technologies
 
 * Python
 * Pandas
@@ -46,30 +150,4 @@ The main objectives of this project were to:
 * Matplotlib
 * Seaborn
 * SciPy
-
-⸻
-
-📊 Analysis Performed
-
-The project includes:
-
-* Data cleaning and preprocessing
-* Exploratory Data Analysis (EDA)
-* Feature engineering
-* Data visualization
-* Correlation analysis
-* Regional market analysis
-* Statistical hypothesis testing
-* Business recommendations
-
-⸻
-
-📈 Key Findings
-
-* PS4 and Xbox One dominated sales in North America and Europe during 2014–2016.
-* Nintendo platforms remained particularly strong in the Japanese market.
-* Action and Shooter games generated the highest global sales.
-* Critic reviews showed a moderate positive correlation with sales, while user reviews had little predictive value.
-* Regional preferences varied considerably across platforms, genres, and ESRB ratings.
-* No significant difference was found between average user ratings of Xbox One and PC games.
-* A statistically significant difference was found between average user ratings of Action and Sports games.
+* Jupyter Notebook
